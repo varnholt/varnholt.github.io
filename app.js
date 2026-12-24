@@ -13,12 +13,16 @@ function card(p) {
   const title = escapeHTML(p.title || p.name);
   const previews = p.images?.length ? p.images : p.image ? [{image:p.image, alt:p.alt}] : [];
   const source = (preview, index) => `assets/${encodeURIComponent(p.name)}${p.images?.length ? `-${index}` : ''}.${preview.image.split('.').pop()}`;
-  const image = (preview, index) => `<div class="visual ${p.fit === 'contain' || p.name === 'tinysubdiv' ? 'contain' : ''}"><img src="${escapeHTML(source(preview, index))}" alt="${escapeHTML(preview.alt)}" loading="lazy" width="800" height="480"></div>`;
+  // A preview marked as video plays the clip next to its poster image: assets/<name>-<index>.mp4.
+  const media = (preview, index) => preview.video
+    ? `<video src="${escapeHTML(source(preview, index).replace(/\.\w+$/, '.mp4'))}" poster="${escapeHTML(source(preview, index))}" aria-label="${escapeHTML(preview.alt)}" autoplay muted loop playsinline preload="${index ? 'none' : 'metadata'}" width="800" height="480"></video>`
+    : `<img src="${escapeHTML(source(preview, index))}" alt="${escapeHTML(preview.alt)}" loading="lazy" width="800" height="480">`;
+  const image = (preview, index) => `<div class="visual ${p.fit === 'contain' || p.name === 'tinysubdiv' ? 'contain' : ''}">${media(preview, index)}</div>`;
   const visual = previews.length > 1
     ? `<div class="preview-gallery" data-gallery><div class="preview-stage">${previews.map((preview, index) => `<figure data-preview-panel${index ? ' hidden' : ''}>${image(preview, index)}<figcaption><span>${escapeHTML(preview.label)}</span><a href="${escapeHTML(source(preview, index))}" target="_blank" rel="noopener">Full size ↗</a></figcaption></figure>`).join('')}</div><div class="preview-picker" role="group" aria-label="${title} screenshots">${previews.map((preview, index) => `<button type="button" data-preview="${index}" aria-pressed="${index === 0}">${escapeHTML(preview.label)}</button>`).join('')}</div></div>`
     : previews.length ? image(previews[0], 0)
     : `<div class="visual code" aria-hidden="true"><span class="symbol">${p.group === 'hardware' ? '⌁' : '{ }'}</span><span class="code-name">${escapeHTML(p.name)}</span></div>`;
-  return `<article class="card">${visual}<div class="card-body"><p class="tech">${escapeHTML(p.tech || p.language || 'Project')}</p><h4><a href="${url}">${title}</a></h4><p class="description">${escapeHTML(p.description || 'Explore the source and documentation on GitHub.')}</p><div class="card-links">${demo ? `<a class="demo-link" href="${demo}">Try it live ↗</a>` : ''}<a href="${url}">Source ↗</a>${p.stargazers_count ? `<span class="stars" aria-label="${p.stargazers_count} GitHub stars">☆ ${p.stargazers_count}</span>` : ''}</div></div></article>`;
+  return `<article class="card">${visual}<div class="card-body"><p class="tech">${escapeHTML(p.tech || p.language || 'Project')}</p><h4><a href="${url}">${title}</a>${p.badge ? ` <span class="badge">${escapeHTML(p.badge)}</span>` : ''}</h4><p class="description">${escapeHTML(p.description || 'Explore the source and documentation on GitHub.')}</p><div class="card-links">${demo ? `<a class="demo-link" href="${demo}">Try it live ↗</a>` : ''}${safeURL(p.download) ? `<a class="demo-link" href="${safeURL(p.download)}">Download ↗</a>` : ''}<a href="${url}">Source ↗</a>${p.stargazers_count ? `<span class="stars" aria-label="${p.stargazers_count} GitHub stars">☆ ${p.stargazers_count}</span>` : ''}</div></div></article>`;
 }
 
 function render() {
@@ -43,6 +47,10 @@ async function start() {
     for (const repo of repos) {
       if (!repo.fork && !config.excluded[repo.name] && !config.projects[repo.name]) projects.push({...repo, group:'more', tech:repo.language, demo:safeURL(repo.homepage)});
     }
+    // A browser build counts as a demo once its page is published.
+    await Promise.all(projects.filter(p => p.browser && !p.demo).map(async p => {
+      try { if ((await fetch(p.browser, {method:'HEAD'})).ok) p.demo = p.browser; } catch {}
+    }));
     document.querySelector('#total').textContent = String(projects.length).padStart(2, '0');
     const filters = document.querySelector('#filters');
     filters.innerHTML = [{id:'all', title:'Everything'}, ...groups].map(g => `<button type="button" data-group="${g.id}" aria-pressed="${g.id === 'all'}">${escapeHTML(g.title)}</button>`).join('');
@@ -61,7 +69,11 @@ async function start() {
       const panels = gallery.querySelectorAll('[data-preview-panel]');
       const index = Number(button.dataset.preview);
       if (!Number.isInteger(index) || index < 0 || index >= panels.length) return;
-      panels.forEach((panel, i) => { panel.hidden = i !== index; });
+      panels.forEach((panel, i) => {
+        panel.hidden = i !== index;
+        const video = panel.querySelector?.('video');
+        if (video) panel.hidden ? video.pause() : video.play().catch(() => {});
+      });
       gallery.querySelectorAll('[data-preview]').forEach((item, i) => item.setAttribute('aria-pressed', String(i === index)));
     });
     search.addEventListener('input', render);

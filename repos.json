@@ -11,6 +11,17 @@
     "archived": false
   },
   {
+    "name": "agentic-engineering",
+    "description": "Isoform and Kinetik: two desktop tools built by AI agents, directed by one person",
+    "language": "HTML",
+    "stargazers_count": 0,
+    "fork": false,
+    "html_url": "https://github.com/varnholt/agentic-engineering",
+    "homepage": "https://varnholt.github.io/agentic-engineering/",
+    "default_branch": "main",
+    "archived": false
+  },
+  {
     "name": "clang-tidy-gui",
     "description": "A desktop workspace for clang-tidy: choose checks, run focused C++ analysis, and apply fixes one pass at a time.",
     "language": "Rust",
@@ -44,6 +55,17 @@
     "archived": false
   },
   {
+    "name": "deceptus-console",
+    "description": "C90 platformer engine for Game Boy Advance, SNES, Mega Drive and Amiga 500: Tiled levels, original-size pixel art, one portable game core.",
+    "language": "C",
+    "stargazers_count": 0,
+    "fork": false,
+    "html_url": "https://github.com/varnholt/deceptus-console",
+    "homepage": null,
+    "default_branch": "main",
+    "archived": false
+  },
+  {
     "name": "deceptus_engine",
     "description": "A platformer game engine in development",
     "language": "C++",
@@ -73,6 +95,28 @@
     "fork": false,
     "html_url": "https://github.com/varnholt/dynablaster_revenge_sdl",
     "homepage": "https://varnholt.github.io/dynablaster_revenge_sdl/",
+    "default_branch": "main",
+    "archived": false
+  },
+  {
+    "name": "isoform",
+    "description": "Free SDF modeler for artists and AI agents: model, sculpt and animate with signed distance fields, export to Shadertoy, STL for 3D printing and meshes. C++/OpenGL, Windows and Linux, MCP server built in.",
+    "language": "C++",
+    "stargazers_count": 2,
+    "fork": false,
+    "html_url": "https://github.com/varnholt/isoform",
+    "homepage": "https://deceptus.itch.io/isoform",
+    "default_branch": "main",
+    "archived": false
+  },
+  {
+    "name": "kinetik",
+    "description": "2D bone animation for artists: build a character from your drawing, pose it by hands and feet, export pixel art, smooth frames, Spine JSON or video. Free and open source.",
+    "language": "C++",
+    "stargazers_count": 4,
+    "fork": false,
+    "html_url": "https://github.com/varnholt/kinetik",
+    "homepage": "",
     "default_branch": "main",
     "archived": false
   },
@@ -167,7 +211,7 @@
   {
     "name": "tinyik",
     "description": "Single-header C++23 and dependency-free Rust inverse kinematics: two-bone IK, FABRIK and joint limits, with an OpenGL ES 3 / WebGL2 giraffe playground.",
-    "language": null,
+    "language": "JavaScript",
     "stargazers_count": 0,
     "fork": false,
     "html_url": "https://github.com/varnholt/tinyik",
@@ -179,7 +223,7 @@
     "name": "tinypsd",
     "description": "Single-header C++23 loader for Photoshop (.psd) files: layers, groups, unicode names, 8/16/32 bit, RLE and zip, the composite and paths; bounds checked and fuzzed",
     "language": "C++",
-    "stargazers_count": 4,
+    "stargazers_count": 5,
     "fork": false,
     "html_url": "https://github.com/varnholt/tinypsd",
     "homepage": "",
@@ -293,6 +337,17 @@
     "fork": false,
     "html_url": "https://github.com/varnholt/vocabulary_trainer",
     "homepage": "https://varnholt.github.io/vocabulary_trainer/",
+    "default_branch": "main",
+    "archived": false
+  },
+  {
+    "name": "worktree_cleaner",
+    "description": "Find and clean up the git worktrees coding agents leave on your drives, with a WinDirStat-style view of the space they take",
+    "language": "C++",
+    "stargazers_count": 0,
+    "fork": false,
+    "html_url": "https://github.com/varnholt/worktree_cleaner",
+    "homepage": null,
     "default_branch": "main",
     "archived": false
   }

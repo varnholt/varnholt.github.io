@@ -9,6 +9,11 @@
   },
   "groups": [
     {
+      "id": "agentic",
+      "title": "Agentic engineering",
+      "intro": "Desktop tools for 3D modeling and 2D character animation."
+    },
+    {
       "id": "libraries",
       "title": "Tiny libraries",
       "intro": "Small C++23 and Rust libraries for geometry, simulation, file formats and procedural worlds."
@@ -35,6 +40,73 @@
     }
   ],
   "projects": {
+    "isoform": {
+      "group": "agentic",
+      "title": "Isoform",
+      "description": "A 3D modeler for signed distance fields. Build shapes from primitives, booleans and modifiers, sculpt and paint them, then export a Shadertoy shader or an STL for 3D printing.",
+      "tech": "C++ · OpenGL · SDF",
+      "download": "https://deceptus.itch.io/isoform",
+      "browser": "https://varnholt.github.io/isoform/",
+      "images": [
+        {
+          "image": "isoform-0.webp",
+          "video": true,
+          "label": "Tour",
+          "alt": "Isoform tour: a toy plane, sculpting, animation, a Shadertoy export and a Steam Deck model"
+        },
+        {
+          "image": "isoform-1.webp",
+          "label": "Toy plane",
+          "alt": "A toy plane modeled from primitives"
+        },
+        {
+          "image": "isoform-2.webp",
+          "label": "Steam Deck",
+          "alt": "A Steam Deck model"
+        }
+      ],
+      "image": "isoform.webp",
+      "alt": "A toy plane modeled in Isoform",
+      "fit": "contain",
+      "badge": "Engineered with AI agents"
+    },
+    "kinetik": {
+      "group": "agentic",
+      "title": "Kinetik",
+      "description": "Bone animation for 2D characters. Rig a character from your drawing, pose it by its hands and feet, and export Spine JSON, videos or pixel-art sprite sheets.",
+      "tech": "C++ · ImGui · 2D animation",
+      "download": "https://github.com/varnholt/kinetik/releases/latest",
+      "browser": "https://varnholt.github.io/kinetik/",
+      "images": [
+        {
+          "image": "kinetik-0.webp",
+          "video": true,
+          "label": "Tour",
+          "alt": "Kinetik tour: a dragon breathing fire, its tail on a path, a second skin and a pixel-art sprite"
+        },
+        {
+          "image": "kinetik-1.webp",
+          "label": "Editor",
+          "alt": "The dragon in the editor, with bones, a path and the timeline"
+        },
+        {
+          "image": "kinetik-2.webp",
+          "video": true,
+          "label": "Foot IK",
+          "alt": "A foot dragged, the leg follows"
+        },
+        {
+          "image": "kinetik-3.webp",
+          "video": true,
+          "label": "Paths",
+          "alt": "One path point dragged, the whole neck follows"
+        }
+      ],
+      "image": "kinetik.webp",
+      "alt": "The Kinetik editor",
+      "fit": "contain",
+      "badge": "Engineered with AI agents"
+    },
     "tinyik": {
       "group": "libraries",
       "description": "Two-bone inverse kinematics and FABRIK with joint limits. Bend a little wooden giraffe in your browser, driven by either C++ or Rust.",
@@ -50,8 +122,16 @@
       "image": "docs/flock.webp",
       "alt": "A flock of animated gulls flying against the evening sky",
       "images": [
-        { "image": "docs/flock.webp", "label": "Flock", "alt": "Animated gulls flying against the evening sky" },
-        { "image": "docs/bird-study.webp", "label": "Bird study", "alt": "Close-up of the articulated gull model and feathered wings" }
+        {
+          "image": "docs/flock.webp",
+          "label": "Flock",
+          "alt": "Animated gulls flying against the evening sky"
+        },
+        {
+          "image": "docs/bird-study.webp",
+          "label": "Bird study",
+          "alt": "Close-up of the articulated gull model and feathered wings"
+        }
       ],
       "demo": "https://varnholt.github.io/tinyflock/",
       "tech": "C++23 · Rust · WebAssembly"

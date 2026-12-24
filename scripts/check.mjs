@@ -8,14 +8,14 @@ function element(id) {
   if (!elements.has(id)) elements.set(id, {innerHTML:'', textContent:'', value:'', checked:false, events:{}, addEventListener(name, fn){this.events[name]=fn;}, querySelectorAll(){return [];}});
   return elements.get(id);
 }
-const context = vm.createContext({URL, Map, console, document:{querySelector:element}, fetch:async path => ({ok:true,json:async()=>path === 'repos.json' ? repos : config})});
+const context = vm.createContext({URL, Map, console, document:{querySelector:element}, fetch:async path => ({ok:path === 'repos.json' || path === 'curation.json',json:async()=>path === 'repos.json' ? repos : config})});
 vm.runInContext(fs.readFileSync('app.js','utf8'), context);
 await new Promise(resolve => setImmediate(resolve));
 const included = repos.filter(r => !config.excluded[r.name] && (!r.fork || config.projects[r.name]));
 assert.equal(Number(element('#total').textContent), included.length);
 assert.equal((element('#collection').innerHTML.match(/<article /g)||[]).length,included.length);
 assert.ok(element('#collection').innerHTML.includes('one:am'));
-assert.equal((element('#collection').innerHTML.match(/<img /g)||[]).length,Object.values(config.projects).reduce((sum, project) => sum + (project.images?.length || Number(Boolean(project.image))), 0));
+assert.equal((element('#collection').innerHTML.match(/<(img|video) /g)||[]).length,Object.values(config.projects).reduce((sum, project) => sum + (project.images?.length || Number(Boolean(project.image))), 0));
 for (const name of Object.keys(config.excluded)) assert.ok(!element('#collection').innerHTML.includes(`https://github.com/varnholt/${name}\"`));
 element('#search').value='cloth';
 element('#search').events.input();
