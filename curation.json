@@ -29,11 +29,6 @@
       "intro": "Software that reaches beyond the screen."
     },
     {
-      "id": "agentic",
-      "title": "Agentic engineering",
-      "intro": "Desktop tools for 3D modeling and 2D character animation."
-    },
-    {
       "id": "more",
       "title": "More projects",
       "intro": "Earlier experiments, small utilities and a few things from the kitchen."
@@ -41,7 +36,7 @@
   ],
   "projects": {
     "isoform": {
-      "group": "agentic",
+      "group": "tools",
       "title": "Isoform",
       "description": "A 3D modeler for signed distance fields. Build shapes from primitives, booleans and modifiers, sculpt and paint them, then export a Shadertoy shader or an STL for 3D printing.",
       "tech": "C++ · OpenGL · SDF",
@@ -71,7 +66,7 @@
       "badge": "Engineered with AI agents"
     },
     "kinetik": {
-      "group": "agentic",
+      "group": "tools",
       "title": "Kinetik",
       "description": "Bone animation for 2D characters. Rig a character from your drawing, pose it by its hands and feet, and export Spine JSON, videos or pixel-art sprite sheets.",
       "tech": "C++ · ImGui · 2D animation",
