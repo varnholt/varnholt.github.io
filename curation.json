@@ -9,11 +9,6 @@
   },
   "groups": [
     {
-      "id": "agentic",
-      "title": "Agentic engineering",
-      "intro": "Desktop tools for 3D modeling and 2D character animation."
-    },
-    {
       "id": "libraries",
       "title": "Tiny libraries",
       "intro": "Small C++23 and Rust libraries for geometry, simulation, file formats and procedural worlds."
@@ -32,6 +27,11 @@
       "id": "hardware",
       "title": "Hardware & embedded",
       "intro": "Software that reaches beyond the screen."
+    },
+    {
+      "id": "agentic",
+      "title": "Agentic engineering",
+      "intro": "Desktop tools for 3D modeling and 2D character animation."
     },
     {
       "id": "more",
