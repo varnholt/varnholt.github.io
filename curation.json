@@ -38,26 +38,36 @@
     "isoform": {
       "group": "tools",
       "title": "Isoform",
-      "description": "A 3D modeler for signed distance fields. Build shapes from primitives, booleans and modifiers, sculpt and paint them, then export a Shadertoy shader or an STL for 3D printing.",
-      "tech": "C++ · OpenGL · SDF",
+      "description": "A 3D modeler for signed distance fields. Build shapes from primitives, booleans and modifiers, sculpt and paint them, and animate them in a timeline. Its ray tracer turns scenes into pictures and films, with camera shots, motion blur and lens flares. Export a Shadertoy shader, or an STL for 3D printing.",
+      "tech": "C++ · OpenGL · SDF · Ray tracing",
       "download": "https://deceptus.itch.io/isoform",
       "browser": "https://varnholt.github.io/isoform/",
       "images": [
         {
           "image": "isoform-0.webp",
+          "label": "Motorway tunnel",
+          "alt": "An orange sports car in a lit motorway tunnel, with motion blur and lens flares, modeled and ray traced in Isoform"
+        },
+        {
+          "image": "isoform-1.webp",
           "video": true,
           "label": "Tour",
           "alt": "Isoform tour: a toy plane, sculpting, animation, a Shadertoy export and a Steam Deck model"
         },
         {
-          "image": "isoform-1.webp",
+          "image": "isoform-2.webp",
           "label": "Toy plane",
           "alt": "A toy plane modeled from primitives"
         },
         {
-          "image": "isoform-2.webp",
+          "image": "isoform-3.webp",
           "label": "Steam Deck",
           "alt": "A Steam Deck model"
+        },
+        {
+          "image": "isoform-4.webp",
+          "label": "Editor",
+          "alt": "The sports car open in the Isoform editor, with shape tools, scene list and timeline"
         }
       ],
       "image": "isoform.webp",
