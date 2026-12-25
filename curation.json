@@ -45,14 +45,14 @@
       "images": [
         {
           "image": "isoform-0.webp",
-          "label": "Motorway tunnel",
-          "alt": "An orange sports car in a lit motorway tunnel, with motion blur and lens flares, modeled and ray traced in Isoform"
+          "video": true,
+          "label": "Tour",
+          "alt": "Isoform tour: a sports car driving through a tunnel, a toy plane, a bear, sculpting, animation, a Shadertoy export and a Steam Deck model"
         },
         {
           "image": "isoform-1.webp",
-          "video": true,
-          "label": "Tour",
-          "alt": "Isoform tour: a toy plane, sculpting, animation, a Shadertoy export and a Steam Deck model"
+          "label": "Motorway tunnel",
+          "alt": "An orange sports car in a lit motorway tunnel, with motion blur and lens flares, ray traced in Isoform"
         },
         {
           "image": "isoform-2.webp",
